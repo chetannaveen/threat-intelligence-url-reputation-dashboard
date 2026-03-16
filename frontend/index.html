@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Threat Intelligence URL Reputation Dashboard</title>
+    <link rel="stylesheet" href="/app/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Open Source Threat Intelligence</p>
+          <h1>Threat Intelligence URL Reputation Dashboard</h1>
+          <p class="subtitle">
+            Analyze URLs, domains, and IPs against public threat feeds and deception heuristics.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="seedDemoButton" class="secondary-button" type="button">Seed demo data</button>
+          <button id="clearDemoButton" class="secondary-button" type="button">Clear demo data</button>
+          <button id="refreshFeedsButton" class="primary-button" type="button">Update feeds</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section id="demoBanner" class="card card-wide demo-banner hidden"></section>
+
+        <section class="card card-wide">
+          <div class="section-head">
+            <h2>Search / Analyze</h2>
+            <span class="status-chip">Live heuristic analysis</span>
+          </div>
+          <form id="analyzeForm" class="analyze-form">
+            <input
+              id="queryInput"
+              name="query"
+              type="text"
+              placeholder="Enter URL, domain, or IP: microsoft.com, rnicrosoft.com, xn--..."
+              autocomplete="off"
+            />
+            <button class="primary-button" type="submit">Analyze</button>
+          </form>
+          <p class="helper-text">
+            Try: <code>microsoft.com</code>, <code>rnicrosoft.com</code>,
+            <code>micr0soft-login-secure.com</code>, <code>xn--pple-43d.com</code>
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Platform Stats</h2>
+          <div id="statsCards" class="stats-grid"></div>
+        </section>
+
+        <section id="resultCard" class="card card-wide result-card">
+          <h2>Analysis Result</h2>
+          <div class="empty-state">Submit a URL, domain, or IP to see reputation details.</div>
+        </section>
+
+        <section class="card">
+          <h2>Threat Feed Status</h2>
+          <div id="feedStatus" class="feed-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>Recent Lookups</h2>
+          <div id="recentLookups" class="table-list"></div>
+        </section>
+      </main>
+    </div>
+    <script src="/app/app.js"></script>
+  </body>
+  </html>
